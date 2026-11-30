@@ -37,7 +37,7 @@ describe("fcm manifest", () => {
 
 describe("version", () => {
   test("0.1.5: a 5xx is not retried; a display name; bounded vendor codes; absolute destination url, the device lease forwarded", () => {
-    expect(m["version"]).toBe("0.1.8");
+    expect(m["version"]).toBe("0.1.9");
   });
 });
 

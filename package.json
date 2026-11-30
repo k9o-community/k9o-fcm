@@ -1,6 +1,6 @@
 {
   "name": "@k9o-ext/fcm",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "fcm: sends push notifications to Android and iOS devices through Firebase Cloud Messaging with the installer's own service account (held and attached by the platform)",
   "type": "module",
   "main": "src/main.ts",

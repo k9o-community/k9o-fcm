@@ -59,6 +59,35 @@ The extension posts one v1 message to `https://fcm.googleapis.com/v1/projects/<p
 
 A frame is accepted only when it is a `messaging.send` push frame for platform `android` or `ios` and service `fcm`, with a non-empty send id (up to 128 characters from `A-Z a-z 0-9 . _ : ~ / -`), device id and lease, an integer recipient index, an integer time to live of at least 1, and a title or text. Anything else is answered `frame_malformed`.
 
+Here is a frame for one Android device, and the results the extension returns for it. The frame has no device token.
+
+```ts
+import type { PushFrame, SendResult } from "@k9o-ext/fcm";
+
+const frame: PushFrame = {
+  kind: "messaging.send",
+  channel: "push",
+  sendId: "send-1042",
+  recipientIndex: 0,
+  deviceId: "<device-id>",
+  platform: "android", // or "ios" for a device that registered an FCM token
+  service: "fcm",
+  title: "Order shipped",
+  text: "Your order is on its way.",
+  reference: "order-1042",
+  ttlSeconds: 3600,
+  deviceLease: "<one-send-lease>",
+};
+
+// Google answered 2xx: providerMessageId is the message name Google returned.
+const accepted: SendResult = { result: "accepted", providerMessageId: "projects/<firebase-project-id>/messages/<message-id>" };
+
+// Google answered 404 UNREGISTERED: the platform can drop the device.
+const rejected: SendResult = { result: "failed", code: "token_invalid", reason: "UNREGISTERED" };
+```
+
+The [usage guide](usage-guide.md) and the [snippets](snippets/) show the set-up, a local run of a send, and how to read each result.
+
 ## 5. Results and failures
 
 The extension adds no error code of its own. A send ends in one of:
@@ -96,7 +125,7 @@ What leaves the platform: one HTTPS request per attempt to `fcm.googleapis.com`,
 | `settings_unavailable` | The install setting could not be read, is empty or malformed, or the install needs review. | Open the install settings, set the Firebase project id, review and save. |
 | `SENDER_ID_MISMATCH` | The service account belongs to a different Firebase project than the device's app. | Use the service account of the project the app is registered in. |
 | `THIRD_PARTY_AUTH_ERROR` on iOS | Firebase has no valid Apple key. | Add your Apple key to the Firebase project. |
-| `payload_too_large` | The title, text and reference together exceed 4096 bytes. | Shorten them. |
+| `K9O_MESSAGING_PUSH_PAYLOAD_INVALID` with reason `payload_too_large` | The title, text and reference together exceed 4096 bytes. | Shorten them. |
 | `http_401` or `http_403` | The service account is rejected or may not send for the project. | Check the service account's permissions. |
 
 ## 9. Run the tests

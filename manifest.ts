@@ -48,7 +48,7 @@ export const manifest: FcmManifest = {
   manifest_version: MANIFEST_VERSION_V2_LAUNCH,
   slug: "fcm",
   name: "Firebase Cloud Messaging",
-  version: "0.1.8",
+  version: "0.1.9",
 
   publisher: { name: "Kilimanjaro", url: "https://kilimanjaro.dev" },
 
