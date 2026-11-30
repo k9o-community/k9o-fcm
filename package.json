@@ -1,0 +1,21 @@
+{
+  "name": "@k9o-ext/fcm",
+  "version": "0.1.8",
+  "description": "fcm: sends push notifications to Android and iOS devices through Firebase Cloud Messaging with the installer's own service account (held and attached by the platform)",
+  "type": "module",
+  "main": "src/main.ts",
+  "types": "src/main.ts",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build:function": "bun build src/background.ts --target=bun --outfile=dist/function/background.js"
+  },
+  "dependencies": {
+    "@k9o/extension-runtime": "^1.6.0",
+    "@k9o/extension-manifest": "^1.6.0"
+  },
+  "devDependencies": {
+    "bun-types": "^1.1.0",
+    "typescript": "^5.6.0"
+  }
+}
